@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  analyses  Analysis[]
+}
+
+model Analysis {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content      String // Original extracted text, could be large
+  overallScore Int
+  riskLevel    String
+  summary      String
+  createdAt    DateTime @default(now())
+  documentName String
+  clauses      Clause[]
+}
+
+model Clause {
+  id           String   @id @default(uuid())
+  analysisId   String
+  analysis     Analysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  type         String
+  originalText String
+  explanation  String
+  whatToDo     String
+  riskLevel    String
+  relevantLaws String?
+}
+
+model LawArticle {
+  id          String   @id @default(uuid())
+  title       String
+  section     String
+  description String
+  keywords    String // stored as comma-separated string for simplicity in SQLite
+  createdAt   DateTime @default(now())
+}

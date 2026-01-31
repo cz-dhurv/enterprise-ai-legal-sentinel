@@ -1,0 +1,59 @@
+graph TD
+    %% Nodes
+    A[Start: User Uploads Contract]
+    
+    subgraph Ingestion_Layer ["1. Ingestion Layer"]
+        B{File Type?}
+        B1[PDF / Word]
+        B2[Image / Scan]
+        C[Text Extraction Parser]
+        D[ocr-engine (Tesseract)]
+    end
+
+    subgraph Analysis_Core ["2. Analysis Core (Privacy-First)"]
+        E[Statutory Risk Analysis]
+        F[Deviation Check]
+        G[Clause Extractor]
+    end
+
+    subgraph Knowledge_Base ["3. Knowledge Base"]
+        H[(Indian Contract Act, 1872)]
+        I[(Fair Standard Templates)]
+    end
+
+    subgraph Output_Layer ["4. ELI5 Output"]
+        J[Risk Score Calculation (0-100)]
+        K[Simple English Translation]
+        L[Dashboard Display]
+    end
+
+    %% Edge Connections
+    A --> B
+    B -->|Digital| B1
+    B -->|Scanned| B2
+    B1 --> C
+    B2 --> D
+    C --> G
+    D --> G
+
+    %% Analysis Connections
+    G --> E
+    G --> F
+    
+    E <-->|Validate vs| H
+    F <-->|Compare vs| I
+
+    %% Output Connections
+    E --> J
+    F --> J
+    E --> K
+    F --> K
+    
+    J --> L
+    K --> L
+
+    %% Styling
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style H fill:#e1f5fe,stroke:#01579b
+    style I fill:#e1f5fe,stroke:#01579b
+    style L fill:#d1e7dd,stroke:#0f5132
